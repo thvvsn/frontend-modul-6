@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay — Katalog Media Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="page-ambient" aria-hidden="true">
+    <div class="ambient-blob ambient-blob-1"></div>
+    <div class="ambient-blob ambient-blob-2"></div>
+    <div class="ambient-blob ambient-blob-3"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M7 5.5L18.5 12L7 18.5V5.5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">FlipPlay</span>
+          <span class="brand-tag">Media Catalog</span>
+        </span>
+      </a>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka navigasi" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <div id="nav-collapse" class="nav-collapse">
+        <nav class="nav-menu" aria-label="Navigasi utama">
+          <a href="#katalog-section" class="nav-link active">Katalog Media</a>
+          <a href="#koleksi-section" id="nav-collection-link" class="nav-link">Koleksi Saya</a>
+          <a href="./creator-studio.html" id="nav-creator-link" class="nav-link nav-link-studio hidden">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+              <path d="M8 20h8"></path>
+              <path d="M12 18v2"></path>
+            </svg>
+            <span>Creator Studio</span>
+          </a>
+        </nav>
+
+        <div class="nav-actions">
+          <div id="nav-guest-actions" class="nav-actions">
+            <a href="./login.html" class="btn btn-secondary btn-sm">Masuk</a>
+            <a href="./register.html" class="btn btn-primary btn-sm">Daftar Akun</a>
+          </div>
+
+          <div id="nav-auth-actions" class="nav-actions hidden">
+            <div class="user-pill">
+              <span id="nav-user-avatar" class="user-avatar">U</span>
+              <span class="user-meta">
+                <span id="nav-user-name" class="user-name">Pengguna</span>
+                <span id="nav-user-role" class="role-badge">user</span>
+              </span>
+            </div>
+            <button type="button" id="logout-btn" class="btn btn-danger-soft btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="reveal reveal-up">
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Integrasi REST API &amp; JWT Authentication</span>
+        </div>
+        <h1 class="hero-title">Jelajahi Katalog Media &amp; Kelola Koleksi Pilihan Anda</h1>
+        <p class="hero-subtitle">
+          Temukan film, serial, dan karya digital terbaru di FlipPlay. Simpan tontonan favorit ke koleksi pribadi atau publikasikan karya Anda melalui Creator Studio.
+        </p>
+        <div class="hero-cta">
+          <a href="#katalog-section" class="btn btn-white">
+            <span>Eksplorasi Katalog</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="./register.html" id="hero-secondary-cta" class="btn btn-ghost-light">Mulai Buat Akun</a>
+        </div>
+      </div>
+
+      <div class="hero-card reveal reveal-scale" data-delay="120">
+        <div class="hero-card-label">Ringkasan Platform</div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div id="stat-total-media" class="hero-stat-value">-</div>
+            <div class="hero-stat-label">Total Media Katalog</div>
+          </div>
+          <div class="hero-stat-item">
+            <div id="stat-total-collection" class="hero-stat-value">-</div>
+            <div class="hero-stat-label">Item di Koleksi Anda</div>
+          </div>
+        </div>
+        <div class="hero-session-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span id="hero-session-text">Mode tamu aktif. Login untuk menyimpan media ke koleksi pribadi.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
+        <path d="M0,48 C240,104 480,8 720,44 C960,80 1200,16 1440,56 L1440,96 L0,96 Z" fill="#f8fafc"></path>
+      </svg>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <section id="katalog-section" class="section-block">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+          <div>
+            <div class="section-kicker">Katalog Publik</div>
+            <h2 class="section-title">Daftar Media FlipPlay</h2>
+            <p class="section-desc">Cari berdasarkan judul media dan jelajahi seluruh halaman katalog secara langsung dari API.</p>
+          </div>
+
+          <form id="search-form" class="search-bar" role="search">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <label for="search-input" class="sr-only">Cari judul media</label>
+            <input type="text" id="search-input" class="search-input" placeholder="Cari judul film atau media..." autocomplete="off">
+            <button type="button" id="search-clear-btn" class="search-clear hidden" aria-label="Hapus pencarian">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            <button type="submit" class="btn btn-primary btn-sm">Cari</button>
+          </form>
+        </div>
+
+        <div class="catalog-toolbar reveal reveal-up">
+          <div id="catalog-meta-text" class="catalog-meta-text">Memuat katalog media...</div>
+        </div>
+
+        <div id="catalog-alert" class="hidden" role="alert"></div>
+
+        <div id="media-grid" class="media-grid" aria-live="polite"></div>
+
+        <nav id="pagination-container" class="pagination" aria-label="Navigasi halaman katalog"></nav>
+      </div>
+    </section>
+
+    <section id="koleksi-section" class="section-block">
+      <div class="container">
+        <div class="collection-surface reveal reveal-up">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Area Terproteksi JWT</div>
+              <h2 class="section-title">Koleksi Pribadi Saya</h2>
+              <p id="collection-count-text" class="section-desc">Simpan dan kelola daftar media favorit yang terhubung dengan akun Anda.</p>
+            </div>
+            <button type="button" id="collection-refresh-btn" class="btn btn-secondary btn-sm hidden">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              <span>Muat Ulang Koleksi</span>
+            </button>
+          </div>
+
+          <div id="collection-alert" class="hidden" role="alert"></div>
+
+          <div id="collection-guest-panel" class="guest-collection-card">
+            <div class="guest-collection-copy">
+              <h3>Masuk untuk Menyimpan Koleksi Media</h3>
+              <p>Akses fitur koleksi pribadi untuk menandai media pilihan Anda dan menguji endpoint terproteksi JWT.</p>
+            </div>
+            <div class="nav-actions">
+              <a href="./login.html" class="btn btn-primary">Masuk Sekarang</a>
+              <a href="./register.html" class="btn btn-secondary">Buat Akun Baru</a>
+            </div>
+          </div>
+
+          <div id="collection-auth-panel" class="hidden">
+            <div id="collection-grid" class="media-grid" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>FlipPlay Digital Media Catalog &mdash; Laravel 12 REST API &amp; Vanilla JavaScript</div>
+      <div class="footer-links">
+        <a href="./index.html">Beranda</a>
+        <a href="./login.html">Masuk</a>
+        <a href="./register.html">Daftar</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/home.js"></script>
+</body>
+</html>

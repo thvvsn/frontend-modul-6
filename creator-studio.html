@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio — FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="page-ambient" aria-hidden="true">
+    <div class="ambient-blob ambient-blob-1"></div>
+    <div class="ambient-blob ambient-blob-2"></div>
+  </div>
+
+  <div id="guard-screen" class="guard-screen hidden" role="alert">
+    <div class="guard-card">
+      <div class="guard-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h1 id="guard-title">Akses Ditolak</h1>
+      <p id="guard-message">Anda harus login sebagai Creator untuk mengakses Creator Studio. Mengalihkan ke halaman login...</p>
+      <a href="./login.html" class="btn btn-primary">Ke Halaman Login</a>
+    </div>
+  </div>
+
+  <div id="studio-shell" class="hidden">
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="./index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M7 5.5L18.5 12L7 18.5V5.5Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">FlipPlay</span>
+            <span class="brand-tag">Creator Studio</span>
+          </span>
+        </a>
+
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <div id="nav-collapse" class="nav-collapse">
+          <nav class="nav-menu" aria-label="Navigasi Creator Studio">
+            <a href="./index.html" class="nav-link">Katalog Publik</a>
+            <a href="./creator-studio.html" class="nav-link nav-link-studio active">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <path d="M8 20h8"></path>
+                <path d="M12 18v2"></path>
+              </svg>
+              <span>Creator Studio</span>
+            </a>
+          </nav>
+
+          <div class="nav-actions">
+            <div class="user-pill">
+              <span id="nav-user-avatar" class="user-avatar">C</span>
+              <span class="user-meta">
+                <span id="nav-user-name" class="user-name">Creator</span>
+                <span id="nav-user-role" class="role-badge role-creator">creator</span>
+              </span>
+            </div>
+            <button type="button" id="logout-btn" class="btn btn-danger-soft btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero hero-compact">
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="reveal reveal-up">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>Role Guard &amp; Manajemen Media</span>
+          </div>
+          <h1 class="hero-title">Creator Studio</h1>
+          <p class="hero-subtitle">
+            Tambahkan karya media baru, unggah gambar thumbnail, perbarui detail katalog, atau hapus media yang tidak lagi aktif.
+          </p>
+        </div>
+
+        <div class="hero-card reveal reveal-scale" data-delay="100">
+          <div class="hero-card-label">Status Workspace Creator</div>
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <div id="studio-total-count" class="hero-stat-value">-</div>
+              <div class="hero-stat-label">Total Media Terdaftar</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-value">CRUD</div>
+              <div class="hero-stat-label">Upload FormData Aktif</div>
+            </div>
+          </div>
+          <div class="hero-session-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span id="studio-creator-name">Masuk sebagai Creator FlipPlay</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
+          <path d="M0,48 C240,104 480,8 720,44 C960,80 1200,16 1440,56 L1440,96 L0,96 Z" fill="#f8fafc"></path>
+        </svg>
+      </div>
+    </section>
+
+    <main class="main-content">
+      <div class="container">
+        <div id="studio-global-alert" class="hidden" role="alert"></div>
+
+        <div class="studio-layout">
+          <aside id="media-form-card" class="studio-form-card reveal reveal-up">
+            <div class="studio-form-head">
+              <h2 id="form-heading">Tambah Media Baru</h2>
+              <span id="form-mode-pill" class="mode-pill">Create</span>
+            </div>
+
+            <div id="form-alert" class="hidden" role="alert"></div>
+
+            <form id="media-form" novalidate>
+              <div class="form-group">
+                <label for="title" class="form-label">Judul Media</label>
+                <input type="text" id="title" name="title" class="input-control" placeholder="Contoh: Dune Part Two" required>
+                <span id="error-title" class="field-error"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="type" class="form-label">Tipe Media</label>
+                  <select id="type" name="type" class="select-control" required>
+                    <option value="movie">Movie</option>
+                    <option value="series">Series</option>
+                    <option value="anime">Anime</option>
+                    <option value="documentary">Documentary</option>
+                    <option value="short">Short</option>
+                    <option value="music">Music</option>
+                    <option value="podcast">Podcast</option>
+                  </select>
+                  <span id="error-type" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="duration_minutes" class="form-label">
+                    <span>Durasi (menit)</span>
+                    <span class="form-label-optional">Opsional</span>
+                  </label>
+                  <input type="number" id="duration_minutes" name="duration_minutes" class="input-control" min="1" step="1" placeholder="120">
+                  <span id="error-duration_minutes" class="field-error"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="genre" class="form-label">Genre</label>
+                <input type="text" id="genre" name="genre" class="input-control" placeholder="Contoh: Sci-Fi, Action, Drama" required>
+                <span id="error-genre" class="field-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="thumbnail" class="form-label">
+                  <span>Gambar Thumbnail</span>
+                  <span class="form-label-optional">JPG, PNG, WEBP &bull; Maks 2MB</span>
+                </label>
+                <div id="thumbnail-dropzone" class="file-dropzone">
+                  <input type="file" id="thumbnail" name="thumbnail" class="file-input-hidden" accept="image/*">
+                  <div class="file-dropzone-content">
+                    <span class="file-dropzone-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                      </svg>
+                    </span>
+                    <strong>Klik untuk memilih thumbnail</strong>
+                    <span>Biarkan kosong jika tidak ingin mengunggah atau mengganti gambar</span>
+                  </div>
+                </div>
+                <div id="thumb-preview-box" class="thumb-preview-box hidden">
+                  <img id="thumb-preview-img" src="" alt="Pratinjau thumbnail media">
+                  <div class="thumb-preview-meta">
+                    <span id="thumb-preview-name" class="thumb-preview-name">Pratinjau gambar</span>
+                    <button type="button" id="thumb-preview-clear" class="thumb-preview-clear">Hapus pilihan</button>
+                  </div>
+                </div>
+                <span id="error-thumbnail" class="field-error"></span>
+              </div>
+
+              <div class="form-actions-row">
+                <button type="submit" id="media-submit-btn" class="btn btn-primary">Simpan Media</button>
+                <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Batal Edit</button>
+              </div>
+            </form>
+          </aside>
+
+          <section class="studio-list-pane">
+            <div class="section-header reveal reveal-up">
+              <div>
+                <div class="section-kicker">Kelola Katalog</div>
+                <h2 class="section-title">Daftar Media Studio</h2>
+              </div>
+
+              <form id="studio-search-form" class="search-bar" role="search">
+                <span class="search-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <label for="studio-search-input" class="sr-only">Cari media di studio</label>
+                <input type="text" id="studio-search-input" class="search-input" placeholder="Cari judul media..." autocomplete="off">
+                <button type="button" id="studio-search-clear-btn" class="search-clear hidden" aria-label="Hapus pencarian">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+                <button type="submit" class="btn btn-primary btn-sm">Cari</button>
+              </form>
+            </div>
+
+            <div class="catalog-toolbar reveal reveal-up">
+              <div id="studio-meta-text" class="catalog-meta-text">Memuat daftar media...</div>
+              <button type="button" id="studio-refresh-btn" class="btn btn-secondary btn-sm">Muat Ulang</button>
+            </div>
+
+            <div id="studio-media-grid" class="studio-media-grid" aria-live="polite"></div>
+
+            <nav id="studio-pagination" class="pagination" aria-label="Navigasi halaman Creator Studio"></nav>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>FlipPlay Creator Studio &mdash; Manajemen Katalog Media</div>
+        <div class="footer-links">
+          <a href="./index.html">Kembali ke Katalog Publik</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/creator.js"></script>
+</body>
+</html>
